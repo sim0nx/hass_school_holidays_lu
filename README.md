@@ -11,15 +11,11 @@ Luxembourg, based on the [official dataset on data.public.lu](https://data.publi
 
 <!-- ha-marketplace:exclude-start -->
 
-### Home Assistant 2026.11 or later
+Requires Home Assistant 2026.11 or later.
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=sim0nx&repository=hass_school_holidays_lu)
 
 Open the link above, or go to **Settings > Marketplace** and search for **School Holidays Luxembourg** and click on **Install**.
-
-### Home Assistant < 2026.11
-
-Use HACS 2.0 or later. In **HACS** search for **School Holidays Luxembourg** and click on **Install**.
 
 <!-- ha-marketplace:exclude-end -->
 

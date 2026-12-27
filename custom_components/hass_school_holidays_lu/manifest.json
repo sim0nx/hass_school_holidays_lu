@@ -1,6 +1,7 @@
 {
   "domain": "hass_school_holidays_lu",
   "name": "School Holidays Luxembourg",
+  "categories": ["productivity_information.calendars_todos"],
   "codeowners": ["@sim0nx"],
   "config_flow": true,
   "dependencies": [],
