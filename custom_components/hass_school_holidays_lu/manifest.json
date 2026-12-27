@@ -4,6 +4,7 @@
   "categories": ["productivity_information.calendars_todos"],
   "codeowners": ["@sim0nx"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "dependencies": [],
   "documentation": "https://github.com/sim0nx/hass_school_holidays_lu",
   "integration_type": "service",
@@ -11,5 +12,5 @@
   "issue_tracker": "https://github.com/sim0nx/hass_school_holidays_lu/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.2.1"
+  "version": "0.2.2"
 }

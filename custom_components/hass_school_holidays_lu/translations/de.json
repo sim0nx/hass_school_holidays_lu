@@ -10,9 +10,17 @@
           "language": "Sprache der Feriennamen im Kalender."
         }
       }
+    }
+  },
+  "exceptions": {
+    "invalid_json": {
+      "message": "Die Schulferiendaten sind kein gültiges JSON: {error}"
     },
-    "abort": {
-      "single_instance_allowed": "School Holidays Luxembourg ist bereits eingerichtet."
+    "unexpected_format": {
+      "message": "Die Schulferiendaten haben ein unerwartetes Format"
+    },
+    "update_failed": {
+      "message": "Fehler beim Abrufen der Schulferien: {error}"
     }
   }
 }

@@ -57,3 +57,5 @@ async def test_single_instance(
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "single_instance_allowed"
+    # Home Assistant provides the text for this reason.
+    assert result["translation_domain"] == "homeassistant"

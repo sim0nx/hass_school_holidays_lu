@@ -108,11 +108,21 @@ class HolidaysDataUpdateCoordinator(DataUpdateCoordinator[list[CalendarEvent]]):
                 response.raise_for_status()
                 raw_events = await response.json(content_type=None)
         except (aiohttp.ClientError, TimeoutError) as err:
-            raise UpdateFailed(f"Error fetching school holidays: {err}") from err
+            raise UpdateFailed(
+                translation_domain=DOMAIN,
+                translation_key="update_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
         except ValueError as err:
-            raise UpdateFailed(f"Invalid JSON in school holidays data: {err}") from err
+            raise UpdateFailed(
+                translation_domain=DOMAIN,
+                translation_key="invalid_json",
+                translation_placeholders={"error": str(err)},
+            ) from err
 
         if not isinstance(raw_events, list):
-            raise UpdateFailed("Unexpected school holidays data format")
+            raise UpdateFailed(
+                translation_domain=DOMAIN, translation_key="unexpected_format"
+            )
 
         return parse_events(raw_events, self.language)

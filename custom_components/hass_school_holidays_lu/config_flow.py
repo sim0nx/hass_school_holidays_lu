@@ -2,7 +2,7 @@
 
 from typing import Any
 
-import voluptuous as vol
+import probatio
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.helpers.selector import (
@@ -45,9 +45,9 @@ class SchoolHolidaysLuConfigFlow(ConfigFlow, domain=DOMAIN):
         default_language = normalize_language(self.hass.config.language)
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
+            data_schema=probatio.Schema(
                 {
-                    vol.Required(
+                    probatio.Required(
                         CONF_LANGUAGE, default=default_language
                     ): LANGUAGE_SELECTOR,
                 }

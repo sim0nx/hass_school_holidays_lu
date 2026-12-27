@@ -10,9 +10,17 @@
           "language": "Language used for the holiday names in the calendar."
         }
       }
+    }
+  },
+  "exceptions": {
+    "invalid_json": {
+      "message": "The school holidays data is not valid JSON: {error}"
     },
-    "abort": {
-      "single_instance_allowed": "School Holidays Luxembourg is already configured."
+    "unexpected_format": {
+      "message": "The school holidays data has an unexpected format"
+    },
+    "update_failed": {
+      "message": "Error fetching the school holidays: {error}"
     }
   }
 }

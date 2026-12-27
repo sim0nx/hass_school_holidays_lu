@@ -191,12 +191,12 @@ async def test_language_fallback(
 
 
 @pytest.mark.parametrize(
-    "mock_kwargs",
+    ("mock_kwargs", "expected_reason"),
     [
-        {"status": 500},
-        {"exc": TimeoutError()},
-        {"text": "not json"},
-        {"json": {"a": 1}},
+        ({"status": 500}, "Error fetching the school holidays: "),
+        ({"exc": TimeoutError()}, "Error fetching the school holidays: "),
+        ({"text": "not json"}, "The school holidays data is not valid JSON: "),
+        ({"json": {"a": 1}}, "The school holidays data has an unexpected format"),
     ],
 )
 async def test_setup_retry(
@@ -204,6 +204,7 @@ async def test_setup_retry(
     aioclient_mock: AiohttpClientMocker,
     mock_config_entry: MockConfigEntry,
     mock_kwargs: dict,
+    expected_reason: str,
 ) -> None:
     """A failed first fetch puts the entry into retry instead of failing."""
     aioclient_mock.get(DATA_URL, **mock_kwargs)
@@ -211,6 +212,7 @@ async def test_setup_retry(
     await hass.config_entries.async_setup(mock_config_entry.entry_id)
     await hass.async_block_till_done()
     assert mock_config_entry.state is ConfigEntryState.SETUP_RETRY
+    assert mock_config_entry.reason.startswith(expected_reason)
 
 
 async def test_update_failure_and_recovery(

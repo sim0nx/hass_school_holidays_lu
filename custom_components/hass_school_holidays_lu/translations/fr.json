@@ -10,9 +10,17 @@
           "language": "Langue utilisée pour les noms des vacances dans le calendrier."
         }
       }
+    }
+  },
+  "exceptions": {
+    "invalid_json": {
+      "message": "Les données des vacances scolaires ne sont pas un JSON valide : {error}"
     },
-    "abort": {
-      "single_instance_allowed": "School Holidays Luxembourg est déjà configuré."
+    "unexpected_format": {
+      "message": "Les données des vacances scolaires ont un format inattendu"
+    },
+    "update_failed": {
+      "message": "Erreur lors de la récupération des vacances scolaires : {error}"
     }
   }
 }
